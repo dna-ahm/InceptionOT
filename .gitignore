@@ -1,3 +1,8 @@
 .env
 .vagrant
 node-token
+.devbox
+.venv
+devbox.json
+devbox.lock
+.DS_Store

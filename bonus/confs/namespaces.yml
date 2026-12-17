@@ -1,0 +1,19 @@
+# argocd 
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+---
+#dev
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+  labels:
+    env: development
+---
+#gitlab
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitlab

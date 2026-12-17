@@ -1,0 +1,110 @@
+## The global properties are used to configure multiple charts at once.
+## https://docs.gitlab.com/charts/charts/globals
+global:
+  ## https://docs.gitlab.com/charts/installation/deployment#deploy-the-community-edition
+  edition: ce
+
+  ## https://docs.gitlab.com/charts/charts/globals#gitlab-version
+  gitlabVersion: "19.6.3"
+
+  ## https://docs.gitlab.com/charts/charts/globals#configure-host-settings
+  hosts:
+    domain: 127.0.0.1.nip.io
+    https: false
+  
+  ingress:
+    apiVersion: ""
+    configureCertmanager: false
+    class: traefik
+    tls:
+      enabled: false
+  gatewayApi:
+    configureCertmanager: false
+  
+  shell:
+    port: 2222
+  
+  # External PostgreSQL 17 configuration
+  psql:
+    host: external-postgresql.gitlab.svc.cluster.local
+    port: 5432
+    database: gitlabhq_production
+    username: gitlab
+    password:
+      secret: gitlab-pg-secret
+      key: password
+
+  # External Redis configuration
+  redis:
+    host: redis-external-master.gitlab.svc.cluster.local
+    port: 6379
+    auth:
+      enabled: true
+      secret: gitlab-redis-secret
+      key: password
+
+  # External Object Storage (MinIO) configuration
+  appConfig:
+    object_store:
+      enabled: true
+      proxy_download: true
+      connection:
+        secret: gitlab-s3-secret
+        key: connection
+    lfs:
+      bucket: gitlab-lfs
+    artifacts:
+      bucket: gitlab-artifacts
+    uploads:
+      bucket: gitlab-uploads
+    packages:
+      bucket: gitlab-packages
+    externalDiffs:
+      bucket: gitlab-mr-diffs
+    terraformState:
+      bucket: gitlab-terraform-state
+    ciSecureFiles:
+      bucket: gitlab-ci-secure-files
+    backups:
+      bucket: git-backups
+      tmpBucket: tmp
+
+# Keep heavy monitoring/runner add-ons disabled for local VM RAM limits
+prometheus:
+  install: false
+gitlab-runner:
+  install: false
+envoy-gateway:
+  enabled: false
+nginx-ingress:
+  enabled: false
+installCertmanager: false
+certmanager:
+  install: false
+registry:
+  enabled: false
+
+# Resource requests tuned for a local VM
+gitlab:
+  webservice:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 300m
+        memory: 1.5Gi
+  sidekiq:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 200m
+        memory: 800Mi
+  gitaly:
+    resources:
+      requests:
+        cpu: 100m
+        memory: 300Mi
+  gitlab-shell:
+    minReplicas: 1
+    maxReplicas: 1

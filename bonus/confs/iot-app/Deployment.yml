@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata: # organizational data
+  name: wils-app
+  namespace: dev
+  labels:
+    app: wils-app
+  
+spec:
+  replicas: 1
+  selector:
+    matchLabels: # to match with template data : tells deployment which pods belong to it, like a detector
+      app: wils-app
+  template: # stamps the each pod from this deployment with this tag
+    metadata:
+      labels:
+        app: wils-app # that one
+    spec:
+      containers:
+        - name: wils-app
+          image: wil42/playground:v2
+          ports:
+            - containerPort: 8888 # port the process inside the container is listening on
+              protocol: TCP
