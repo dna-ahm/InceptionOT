@@ -62,4 +62,4 @@ helm upgrade --install gitlab gitlab/gitlab \
   --timeout 15m
 
 # fill the gitlab repo
-bash create_repo.sh
+bash scripts/create_repo.sh

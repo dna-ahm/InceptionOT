@@ -2,7 +2,7 @@
 
 k3d cluster create \
     --port "80:80@loadbalancer" \
-    --port "8888:88@loadbalancer" \
+    --port "8888:80@loadbalancer" \
     --port "443:443@loadbalancer"
 
 kubectl apply -f confs/namespaces.yml
